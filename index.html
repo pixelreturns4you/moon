@@ -1,90 +1,236 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#050506">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOON OS</title>
 <style>
-:root{--bg:#050506;--panel:#111114;--panel2:#19191e;--line:#29292f;--text:#f5f5f7;--muted:#9b9ba5;--accent:#d8d8e2;--focus:#fff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-body{background:radial-gradient(ellipse at 78% 10%,#202027 0,transparent 36%),radial-gradient(ellipse at 12% 90%,#15151a 0,transparent 35%),#050506}
-button{font:inherit;color:inherit;cursor:pointer}
-.shell{height:100%;padding:4.2vh 5vw 3.5vh;display:flex;flex-direction:column;gap:3vh}
-.top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:14px}.moonmark{font-size:34px;color:#eee}.brandname{font-size:clamp(22px,2.5vw,34px);font-weight:700;letter-spacing:.18em}.sub{font-size:11px;color:var(--muted);letter-spacing:.22em;margin-top:5px}
-.datetime{text-align:right}.time{font-size:clamp(24px,3vw,42px);font-weight:300;letter-spacing:.04em}.date{font-size:14px;color:var(--muted);margin-top:3px}
-.hero{min-height:22vh;display:flex;align-items:center;justify-content:space-between;border:1px solid #242429;border-radius:22px;padding:3vh 3vw;background:linear-gradient(105deg,rgba(24,24,29,.96),rgba(10,10,12,.75));position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:30vw;height:30vw;border:1px solid #34343c;border-radius:50%;right:7%;top:-65%;box-shadow:0 0 0 35px rgba(255,255,255,.012),0 0 0 70px rgba(255,255,255,.009)}
-.eyebrow{color:#a7a7b0;font-size:12px;letter-spacing:.25em;text-transform:uppercase}.welcome{font-size:clamp(28px,4vw,54px);font-weight:300;margin:12px 0 8px}.welcome strong{font-weight:700}.hint{color:var(--muted);font-size:clamp(13px,1.3vw,17px)}.heroicon{font-size:clamp(60px,9vw,120px);padding-right:4vw;color:#d6d6df;z-index:1}
-.sectionhead{display:flex;align-items:center;justify-content:space-between}.sectionhead h2{font-size:16px;letter-spacing:.16em;font-weight:600;margin:0}.sectionhead span{font-size:12px;color:var(--muted)}
-.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2vw}
-.app{min-height:17vh;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#17171b,#0d0d10);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2vh 1.5vw;text-align:left;transition:transform .16s,border-color .16s,background .16s;outline:none}
-.app .ico{font-size:clamp(25px,3vw,42px);margin-bottom:1.8vh;color:#ededf2}.app .name{font-size:clamp(14px,1.35vw,19px);font-weight:600}.app .desc{font-size:12px;color:var(--muted);margin-top:6px}
-.app:focus,.app.selected,.navbtn:focus,.action:focus{border-color:#f4f4f6;box-shadow:0 0 0 2px rgba(255,255,255,.16);transform:scale(1.035);background:linear-gradient(145deg,#25252b,#121216)}
-.bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.nav{display:flex;gap:10px}.navbtn,.action{border:1px solid var(--line);background:#111114;border-radius:10px;padding:10px 16px}.navbtn{font-size:13px}.footerhint{letter-spacing:.06em}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:5vw;z-index:5}.overlay.open{display:flex}.dialog{width:min(760px,90vw);max-height:82vh;overflow:auto;background:#111114;border:1px solid #38383f;border-radius:20px;padding:28px}.dialog h2{margin:0 0 12px;font-size:26px}.dialog p{color:var(--muted);line-height:1.5}.dialogrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.action{padding:13px 18px}.action:focus{outline:none}.close{float:right}
-.toast{position:fixed;bottom:5vh;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:12px 18px;border-radius:10px;font-size:14px;display:none;z-index:10}.toast.show{display:block}
-@media(max-width:700px){.shell{padding:22px;gap:18px}.apps{grid-template-columns:repeat(2,1fr)}.app{min-height:120px}.hero{min-height:160px}.heroicon{font-size:55px}.bottom{gap:12px;flex-wrap:wrap}}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #000;
+  color: #f4f4f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body { overflow-x: hidden; }
+#page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 34px 4%;
+  box-sizing: border-box;
+}
+#top { margin-bottom: 34px; }
+#brand {
+  color: #aaa8ff;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+#clock {
+  font-size: 58px;
+  font-weight: bold;
+  margin-top: 18px;
+  line-height: 1.1;
+}
+#date { color: #aaa; font-size: 21px; margin-top: 8px; }
+#subtitle { color: #777; font-size: 16px; margin-top: 7px; }
+#heading { font-size: 23px; margin: 28px 0 16px; }
+.tile-row { width: 100%; border-collapse: separate; border-spacing: 12px; table-layout: fixed; margin-left: -12px; }
+.tile {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+  background: #101014;
+  border: 2px solid #292933;
+  border-radius: 12px;
+  color: #fff;
+  text-align: left;
+  padding: 18px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.tile small { display: block; color: #aaa; font-size: 14px; font-weight: normal; margin-top: 12px; }
+.tile:focus, .tile.selected {
+  outline: none;
+  border: 3px solid #aaa8ff;
+  background: #191925;
+}
+#bottom { margin-top: 25px; }
+.small-button {
+  background: #17171d;
+  color: #eee;
+  border: 2px solid #383844;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 17px;
+  margin: 5px 8px 5px 0;
+  cursor: pointer;
+}
+.small-button:focus, .small-button.selected {
+  outline: none;
+  border: 2px solid #aaa8ff;
+  background: #25253a;
+}
+#status { color: #888; font-size: 14px; margin-top: 24px; min-height: 20px; }
+#panel {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 50%;
+  width: 82%;
+  max-width: 620px;
+  transform: translate(-50%, -50%);
+  background: #111116;
+  border: 2px solid #aaa8ff;
+  border-radius: 14px;
+  padding: 25px;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.78);
+}
+#panel h2 { margin-top: 0; }
+#panel p { color: #bbb; line-height: 1.5; }
+#panel button { margin-top: 12px; }
+@media screen and (max-width: 700px) {
+  #clock { font-size: 42px; }
+  .tile { min-height: 95px; font-size: 18px; padding: 12px; }
+  .tile small { font-size: 12px; }
+  #page { padding: 24px 3%; }
+}
 </style>
 </head>
 <body>
-<main class="shell">
-<header class="top">
- <div class="brand"><div class="moonmark">◐</div><div><div class="brandname">MOON OS</div><div class="sub">A QUIETER WAY TO WATCH</div></div></div>
- <div class="datetime"><div class="time" id="time">--:--</div><div class="date" id="date">Loading date</div></div>
-</header>
-<section class="hero">
- <div><div class="eyebrow">YOUR SPACE · YOUR SCREEN</div><div class="welcome">Good evening, <strong>Moon.</strong></div><div class="hint">Everything you watch, gathered in one place.</div></div>
- <div class="heroicon" aria-hidden="true">☾</div>
-</section>
-<div class="sectionhead"><h2>QUICK ACCESS</h2><span>Use ← ↑ ↓ → and OK on your remote</span></div>
-<section class="apps" id="apps" aria-label="Quick access">
- <button class="app" data-app="YouTube"><span class="ico">▶</span><span class="name">YouTube</span><span class="desc">Video & creators</span></button>
- <button class="app" data-app="Netflix"><span class="ico">▰</span><span class="name">Netflix</span><span class="desc">Movies & series</span></button>
- <button class="app" data-app="Prime Video"><span class="ico">▷</span><span class="name">Prime Video</span><span class="desc">Films & shows</span></button>
- <button class="app" data-app="Live TV"><span class="ico">▣</span><span class="name">Live TV</span><span class="desc">Broadcast television</span></button>
- <button class="app" data-app="Settings"><span class="ico">⚙</span><span class="name">Settings</span><span class="desc">MOON OS options</span></button>
-</section>
-<footer class="bottom"><div class="footerhint">MOON OS · CONCEPT BUILD 0.1</div><div class="nav"><button class="navbtn" id="wallpaper">Appearance</button><button class="navbtn" id="about">About</button></div></footer>
-</main>
-<div class="overlay" id="overlay"><section class="dialog" role="dialog" aria-modal="true"><button class="action close" id="close">Close ✕</button><div id="dialogcontent"></div></section></div>
-<div class="toast" id="toast"></div>
-<script>
-const $=s=>document.querySelector(s), apps=[...document.querySelectorAll('.app')];
-function clock(){const d=new Date();$('#time').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('#date').textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'});}
-clock();setInterval(clock,15000);
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
-function openDialog(title,body,actions=[]){$('#dialogcontent').innerHTML='<h2>'+title+'</h2>'+body+'<div class="dialogrow">'+actions.join('')+'</div>';$('#overlay').classList.add('open');const first=$('#dialogcontent button');if(first)first.focus();}
-function closeDialog(){$('#overlay').classList.remove('open');apps[0].focus()}
-function appAction(name){
- if(name==='Settings'){openDialog('MOON OS settings','<p>This is the first preview build. Your TV settings and VIDAA system remain unchanged.</p><p><b>Display:</b> OLED black<br><b>Navigation:</b> TV remote / keyboard<br><b>Build:</b> 0.1 preview');return}
- if(name==='Live TV'){toast('Use your TV remote’s Input or Source button for Live TV.');return}
- openDialog(name,'<p>MOON OS is a webpage, so it cannot directly launch installed VIDAA apps yet.</p><p>Use the TV remote’s Home button to open '+name+' from VIDAA. We can investigate supported app launching after testing compatibility.</p>');
-}
-apps.forEach(a=>a.addEventListener('click',()=>appAction(a.dataset.app)));
-$('#close').addEventListener('click',closeDialog);$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeDialog()});
-$('#about').addEventListener('click',()=>openDialog('About MOON OS','<p>MOON OS is an independent browser-based home-screen concept for Hisense VIDAA TVs.</p><p>It does not replace VIDAA, change firmware, or claim to jailbreak the television. This page is a safe visual and remote-navigation prototype.</p>'));
-$('#wallpaper').addEventListener('click',()=>openDialog('Appearance','<p>OLED black is active. Choose a subtle accent for this preview:</p>',[
-'<button class="action" data-accent="#d8d8e2">Silver</button>',
-'<button class="action" data-accent="#b9a6ff">Violet</button>',
-'<button class="action" data-accent="#9fc7ff">Ice blue</button>'
-]));
-$('#dialogcontent').addEventListener('click',e=>{const b=e.target.closest('[data-accent]');if(b){document.documentElement.style.setProperty('--accent',b.dataset.accent);$('.moonmark').style.color=b.dataset.accent;$('.heroicon').style.color=b.dataset.accent;toast('Accent updated');closeDialog()}});
-function focusables(){return [...document.querySelectorAll('button')].filter(x=>x.offsetParent!==null)}
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'||e.key==='Backspace'){if($('#overlay').classList.contains('open')){e.preventDefault();closeDialog()}return}
- if($('#overlay').classList.contains('open'))return;
- const list=focusables(),i=list.indexOf(document.activeElement);
- if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){
-  e.preventDefault();let next=i<0?0:i;
-  if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(next+1)%list.length;
-  else next=(next-1+list.length)%list.length;
-  list[next].focus();
- }
- if(e.key==='Enter'&&document.activeElement&&document.activeElement.tagName==='BUTTON')document.activeElement.click();
-});
-apps[0].focus();
+<div id="page">
+  <div id="top">
+    <div id="brand">MOON OS</div>
+    <div id="clock">--:--</div>
+    <div id="date">Loading date...</div>
+    <div id="subtitle">Your TV, your space.</div>
+  </div>
+
+  <div id="heading">Apps</div>
+  <table class="tile-row" cellpadding="0" cellspacing="0">
+    <tr>
+      <td><button class="tile" data-url="https://www.youtube.com/tv" type="button">YouTube<small>Open YouTube in browser</small></button></td>
+      <td><button class="tile" data-url="https://www.netflix.com/" type="button">Netflix<small>Open Netflix in browser</small></button></td>
+    </tr>
+    <tr>
+      <td><button class="tile" data-url="https://www.primevideo.com/" type="button">Prime Video<small>Open Prime Video in browser</small></button></td>
+      <td><button class="tile" data-action="live" type="button">Live TV<small>Use your TV remote's source button</small></button></td>
+    </tr>
+  </table>
+
+  <div id="bottom">
+    <button class="small-button" id="settingsButton" type="button">Settings</button>
+    <button class="small-button" id="helpButton" type="button">Help</button>
+  </div>
+  <div id="status">Use arrow keys and OK / Enter on your remote.</div>
+</div>
+
+<div id="panel">
+  <h2 id="panelTitle">MOON OS Settings</h2>
+  <p id="panelText">MOON OS is running as a webpage in your VIDAA browser. This page cannot replace the TV's built-in home screen.</p>
+  <button class="small-button" id="closePanel" type="button">Close</button>
+</div>
+
+<script type="text/javascript">
+(function () {
+  var clock = document.getElementById('clock');
+  var date = document.getElementById('date');
+  var status = document.getElementById('status');
+  var panel = document.getElementById('panel');
+  var panelTitle = document.getElementById('panelTitle');
+  var panelText = document.getElementById('panelText');
+
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12;
+    if (h === 0) { h = 12; }
+    clock.innerHTML = h + ':' + (m < 10 ? '0' : '') + m + ' ' + ampm;
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    date.innerHTML = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+  }
+
+  function showPanel(title, message) {
+    panelTitle.innerHTML = title;
+    panelText.innerHTML = message;
+    panel.style.display = 'block';
+    document.getElementById('closePanel').focus();
+  }
+
+  var tiles = document.getElementsByClassName('tile');
+  for (var i = 0; i < tiles.length; i++) {
+    tiles[i].onclick = function () {
+      var url = this.getAttribute('data-url');
+      var action = this.getAttribute('data-action');
+      if (url) {
+        status.innerHTML = 'Opening ' + this.firstChild.nodeValue + '...';
+        window.location.href = url;
+      } else if (action === 'live') {
+        showPanel('Live TV', 'Use the TV remote Source or Input button to switch to Live TV. A webpage cannot directly change the TV input.');
+      }
+    };
+  }
+
+  document.getElementById('settingsButton').onclick = function () {
+    showPanel('MOON OS Settings', 'OLED black theme is active. This is a lightweight browser home screen, not a replacement for VIDAA firmware. App tiles open streaming websites; VIDAA may not allow webpages to launch installed native apps.');
+  };
+  document.getElementById('helpButton').onclick = function () {
+    showPanel('Remote help', 'Use Up, Down, Left and Right to move between buttons. Press OK or Enter to activate a button. Press Back or Escape to close this panel.');
+  };
+  document.getElementById('closePanel').onclick = function () {
+    panel.style.display = 'none';
+    document.getElementById('settingsButton').focus();
+  };
+
+  document.onkeydown = function (e) {
+    e = e || window.event;
+    var key = e.keyCode || e.which;
+    if ((key === 8 || key === 27 || key === 461) && panel.style.display === 'block') {
+      panel.style.display = 'none';
+      document.getElementById('settingsButton').focus();
+      if (e.preventDefault) { e.preventDefault(); }
+      return false;
+    }
+    var active = document.activeElement;
+    var buttons = document.getElementsByTagName('button');
+    var list = [];
+    for (var j = 0; j < buttons.length; j++) {
+      if (buttons[j].offsetWidth > 0) { list.push(buttons[j]); }
+    }
+    var index = -1;
+    for (var k = 0; k < list.length; k++) {
+      if (list[k] === active) { index = k; break; }
+    }
+    if (key === 37 || key === 38 || key === 39 || key === 40) {
+      if (index < 0) { list[0].focus(); }
+      else {
+        var next = index;
+        if (key === 37 || key === 38) { next = Math.max(0, index - 1); }
+        if (key === 39 || key === 40) { next = Math.min(list.length - 1, index + 1); }
+        list[next].focus();
+      }
+      if (e.preventDefault) { e.preventDefault(); }
+      return false;
+    }
+  };
+
+  updateClock();
+  window.setInterval(updateClock, 1000);
+  window.setTimeout(function () {
+    var first = document.getElementsByClassName('tile')[0];
+    if (first) { first.focus(); }
+  }, 500);
+})();
 </script>
 </body>
 </html>
